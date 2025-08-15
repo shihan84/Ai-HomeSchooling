@@ -17,16 +17,234 @@ model User {
   id        String   @id @default(cuid())
   email     String   @unique
   name      String?
+  role      UserRole @default(STUDENT)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  studentProfile Student?
+  parentProfile  Parent?
 }
 
-model Post {
-  id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
+model Student {
+  id        String @id @default(cuid())
+  userId    String @unique
+  name      String
+  grade     Int    // Nursery to Class 12
+  parentId  String?
+  board     EducationBoard? @default(CBSE) // Indian education boards
+  medium    Medium? @default(ENGLISH) // Language of instruction
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  user     User           @relation(fields: [userId], references: [id])
+  parent   Parent?        @relation(fields: [parentId], references: [id])
+  progress Progress[]
+  testResults TestResult[]
+  learningPath LearningPath[]
+}
+
+model Parent {
+  id        String @id @default(cuid())
+  userId    String @unique
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id])
+  students Student[]
+}
+
+model Subject {
+  id          String @id @default(cuid())
+  name        String
+  description String?
+  grade       Int
+  board       EducationBoard? @default(CBSE)
+  subjectCode String? // Subject code as per Indian education system
+  isCore      Boolean @default(true) // Core vs Elective subject
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  topics     Topic[]
+  questions  Question[]
+  progress   Progress[]
+  tests      Test[]
+  learningPathItems LearningPathItem[]
+}
+
+model Topic {
+  id          String @id @default(cuid())
+  name        String
+  description String?
+  subjectId   String
+  grade       Int
+  difficulty  Int    @default(1) // 1-5 scale
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  subject   Subject   @relation(fields: [subjectId], references: [id])
+  questions Question[]
+  progress  Progress[]
+  learningPathItems LearningPathItem[]
+}
+
+model Question {
+  id          String      @id @default(cuid())
+  text        String
+  type        QuestionType
+  options     String?     // JSON string for multiple choice options
+  correctAnswer String
+  explanation String?
+  difficulty  Int         @default(1) // 1-5 scale
+  subjectId   String
+  topicId     String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  subject    Subject      @relation(fields: [subjectId], references: [id])
+  topic      Topic?       @relation(fields: [topicId], references: [id])
+  testQuestions TestQuestion[]
+}
+
+model Test {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  grade       Int
+  subjectId   String
+  difficulty  Int      @default(1)
+  timeLimit   Int?     // in minutes
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  subject      Subject        @relation(fields: [subjectId], references: [id])
+  questions    TestQuestion[]
+  testResults  TestResult[]
+}
+
+model TestQuestion {
+  id         String @id @default(cuid())
+  testId     String
+  questionId String
+  order      Int
+  createdAt  DateTime @default(now())
+
+  test     Test     @relation(fields: [testId], references: [id])
+  question Question @relation(fields: [questionId], references: [id])
+  answers  TestAnswer[]
+}
+
+model TestResult {
+  id          String   @id @default(cuid())
+  studentId   String
+  testId      String
+  score       Float
+  totalQuestions Int
+  correctAnswers Int
+  timeSpent   Int?     // in seconds
+  startedAt   DateTime
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+
+  student Student       @relation(fields: [studentId], references: [id])
+  test    Test          @relation(fields: [testId], references: [id])
+  answers TestAnswer[]
+}
+
+model TestAnswer {
+  id           String @id @default(cuid())
+  testResultId String
+  testQuestionId String
+  answer       String
+  isCorrect    Boolean
+  timeSpent    Int?    // in seconds
+  createdAt    DateTime @default(now())
+
+  testResult  TestResult  @relation(fields: [testResultId], references: [id])
+  testQuestion TestQuestion @relation(fields: [testQuestionId], references: [id])
+}
+
+model Progress {
+  id          String   @id @default(cuid())
+  studentId   String
+  subjectId   String
+  topicId     String?
+  mastery     Float    @default(0) // 0-100 percentage
+  lastStudied DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  student Student  @relation(fields: [studentId], references: [id])
+  subject Subject  @relation(fields: [subjectId], references: [id])
+  topic   Topic?   @relation(fields: [topicId], references: [id])
+}
+
+model LearningPath {
+  id          String   @id @default(cuid())
+  studentId   String
+  title       String
+  description String?
+  status      PathStatus @default(ACTIVE)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  student    Student       @relation(fields: [studentId], references: [id])
+  pathItems  LearningPathItem[]
+}
+
+model LearningPathItem {
+  id            String   @id @default(cuid())
+  learningPathId String
+  subjectId     String
+  topicId       String?
+  order         Int
+  isCompleted   Boolean  @default(false)
+  completedAt   DateTime?
+  createdAt     DateTime @default(now())
+
+  learningPath LearningPath @relation(fields: [learningPathId], references: [id])
+  subject      Subject      @relation(fields: [subjectId], references: [id])
+  topic        Topic?       @relation(fields: [topicId], references: [id])
+}
+
+enum UserRole {
+  STUDENT
+  PARENT
+  ADMIN
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+  SHORT_ANSWER
+  ESSAY
+}
+
+enum PathStatus {
+  ACTIVE
+  COMPLETED
+  PAUSED
+}
+
+enum EducationBoard {
+  CBSE
+  ICSE
+  STATE
+  NIOS
+  IB
+  CAMBRIDGE
+}
+
+enum Medium {
+  ENGLISH
+  HINDI
+  BENGALI
+  TAMIL
+  TELUGU
+  MARATHI
+  GUJARATI
+  KANNADA
+  MALAYALAM
+  PUNJABI
+  URDU
 }

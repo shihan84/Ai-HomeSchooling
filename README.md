@@ -1,68 +1,218 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# AI Homeschool System
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+An advanced AI-powered homeschool education system designed specifically for the Indian education system, providing comprehensive learning solutions from Nursery to Class 12.
 
-## ✨ Technology Stack
+## 🌟 Features
 
-This scaffold provides a robust foundation built with:
+### Core Features
+- **AI Teacher**: Real-time voice and text interaction with AI tutor for instant explanations
+- **Adaptive Testing**: Automated weekly tests with difficulty that adjusts based on performance
+- **Learning Paths**: Personalized curriculum paths based on strengths and weaknesses
+- **Progress Tracking**: Comprehensive analytics and reporting for students and parents
 
-### 🎯 Core Framework
-- **⚡ Next.js 15** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+### Indian Education System Integration
+- **Multiple Boards**: Support for CBSE, ICSE, State Boards, NIOS, IB, and Cambridge curricula
+- **Indian Subjects**: Comprehensive coverage of NCERT curriculum and regional subjects
+- **Multilingual Support**: Available in English, Hindi, and major regional languages (11+ languages)
+- **Grade Coverage**: Complete curriculum from Nursery to Class 12
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
-
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
-
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Axios** - Promise-based HTTP client
-
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation Node.js and TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
-
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
-
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
-
-## 🎯 Why This Scaffold?
-
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
+### Technical Features
+- **Responsive Design**: Optimized for tablets and mobile devices
+- **Real-time Communication**: WebSocket integration for live interactions
+- **Database**: Prisma ORM with SQLite for efficient data management
+- **Modern UI**: Built with Next.js 15, TypeScript, and shadcn/ui components
 
 ## 🚀 Quick Start
 
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+- Git
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/shihan84/Ai-HomeSchooling.git
+   cd Ai-HomeSchooling
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**
+   ```bash
+   cp .env.example .env
+   ```
+   Edit `.env` file with your configuration:
+   ```env
+   DATABASE_URL="file:./dev.db"
+   NEXTAUTH_SECRET="your-nextauth-secret"
+   NEXTAUTH_URL="http://localhost:3000"
+   ```
+
+4. **Set up database**
+   ```bash
+   # Generate Prisma client
+   npm run db:generate
+   
+   # Push schema to database
+   npm run db:push
+   
+   # Seed database with Indian curriculum
+   npm run db:seed
+   ```
+
+5. **Start development server**
+   ```bash
+   npm run dev
+   ```
+
+6. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## 📚 Project Structure
+
+```
+Ai-HomeSchooling/
+├── prisma/
+│   ├── schema.prisma          # Database schema
+│   └── seed.ts               # Database seed script
+├── src/
+│   ├── app/                  # Next.js app router pages
+│   │   ├── page.tsx         # Main landing page
+│   │   ├── student/         # Student dashboard
+│   │   ├── parent/          # Parent dashboard
+│   │   ├── test/            # Test system
+│   │   ├── learning-path/   # Learning paths
+│   │   └── reports/         # Progress reports
+│   ├── components/          # React components
+│   │   └── ui/             # shadcn/ui components
+│   └── lib/                # Utility libraries
+│       ├── db.ts           # Database client
+│       ├── indian-curriculum.ts # Indian curriculum data
+│       └── socket.ts       # WebSocket configuration
+├── public/                 # Static assets
+├── package.json           # Dependencies and scripts
+└── README.md             # This file
+```
+
+## 🎯 Key Components
+
+### 1. AI Teacher System
+- Voice interaction simulation
+- Intelligent response generation
+- Subject-specific knowledge base
+- Context-aware explanations
+
+### 2. Adaptive Testing Engine
+- Dynamic question generation
+- Difficulty adjustment algorithms
+- Real-time scoring and feedback
+- Performance analytics
+
+### 3. Learning Path Management
+- Personalized curriculum planning
+- Progress tracking per topic
+- Goal-oriented learning
+- Parental oversight
+
+### 4. Progress Reporting
+- Visual charts and graphs
+- Subject-wise mastery levels
+- Time tracking and analytics
+- Comparative performance analysis
+
+## 🇮🇳 Indian Curriculum Support
+
+### Supported Education Boards
+- **CBSE** (Central Board of Secondary Education)
+- **ICSE** (Indian Certificate of Secondary Education)
+- **State Boards** (Various state education boards)
+- **NIOS** (National Institute of Open Schooling)
+- **IB** (International Baccalaureate)
+- **Cambridge** (Cambridge Assessment International Education)
+
+### Supported Languages
+- English
+- Hindi
+- Bengali
+- Tamil
+- Telugu
+- Marathi
+- Gujarati
+- Kannada
+- Malayalam
+- Punjabi
+- Urdu
+
+### Grade Structure
+- **Primary**: Classes 1-5
+- **Upper Primary**: Classes 6-8
+- **Secondary**: Classes 9-10
+- **Senior Secondary**: Classes 11-12
+
+## 🛠️ Development
+
+### Available Scripts
 ```bash
-# Install dependencies
-npm install
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run start        # Start production server
+npm run lint         # Run ESLint
+npm run db:push      # Push schema changes to database
+npm run db:generate  # Generate Prisma client
+npm run db:seed      # Seed database with sample data
+npm run db:reset     # Reset database
+```
 
-# Start development server
-npm run dev
+### Database Schema
+The system uses Prisma ORM with SQLite. Key models include:
+- **User**: User authentication and roles
+- **Student**: Student profiles and grade information
+- **Parent**: Parent profiles and student relationships
+- **Subject**: Curriculum subjects with board alignment
+- **Topic**: Subject topics with difficulty levels
+- **Question**: Test questions with various types
+- **Test**: Adaptive test configurations
+- **Progress**: Student progress tracking
+- **LearningPath**: Personalized learning paths
 
+### API Routes
+- `/api/auth/*` - Authentication endpoints
+- `/api/students/*` - Student management
+- `/api/subjects/*` - Subject and topic management
+- `/api/tests/*` - Test generation and scoring
+- `/api/progress/*` - Progress tracking
+
+## 🚀 Deployment
+
+### Vercel Deployment (Recommended)
+1. **Push to GitHub**
+   ```bash
+   git add .
+   git commit -m "Initial commit"
+   git push origin main
+   ```
+
+2. **Deploy to Vercel**
+   - Connect your GitHub repository to Vercel
+   - Configure environment variables
+   - Deploy automatically
+
+### Docker Deployment
+```bash
+# Build Docker image
+docker build -t ai-homeschool .
+
+# Run container
+docker run -p 3000:3000 ai-homeschool
+```
+
+### Manual Deployment
+```bash
 # Build for production
 npm run build
 
@@ -70,72 +220,46 @@ npm run build
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+## 🔧 Environment Variables
 
-## 🤖 Powered by Z.ai
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `DATABASE_URL` | Database connection string | `file:./dev.db` |
+| `NEXTAUTH_SECRET` | NextAuth secret key | Required |
+| `NEXTAUTH_URL` | NextAuth URL | `http://localhost:3000` |
+| `NODE_ENV` | Environment mode | `development` |
 
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
+## 🤝 Contributing
 
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
+## 📄 License
 
-## 📁 Project Structure
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
-```
+## 🏢 Company
 
-## 🎨 Available Features & Components
+**Morus Broadcasting Pvt Ltd**
+© 2024 Morus Broadcasting Pvt Ltd. All rights reserved.
 
-This scaffold includes a comprehensive set of modern web development tools:
+## 📞 Support
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+For support and inquiries:
+- Email: support@morusbroadcasting.com
+- Website: [Morus Broadcasting](https://morusbroadcasting.com)
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+## 🙏 Acknowledgments
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
-
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Axios + TanStack Query
-- **State Management**: Simple and scalable with Zustand
-
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
-
-## 🤝 Get Started with Z.ai
-
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+- Next.js team for the excellent framework
+- Prisma team for the powerful ORM
+- shadcn/ui for the beautiful components
+- Indian education boards for curriculum standards
+- All contributors and supporters of open-source education
 
 ---
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+**Empowering education through AI technology | Indian Curriculum Aligned**
